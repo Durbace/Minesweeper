@@ -1,0 +1,199 @@
+button {
+  cursor: pointer;
+}
+dialog {
+  margin: auto;
+}
+[aria-pressed='true'] {
+  background: #7c3aed;
+  color: white;
+}
+.stage {
+  background-image:
+    radial-gradient(ellipse at 75% 45%, #8954ff20, transparent 58%),
+    radial-gradient(#907bd422 1px, transparent 1px);
+  background-size:
+    auto,
+    24px 24px;
+}
+.choice[aria-pressed='true'] {
+  background: #7c3aed22;
+  color: #6630bd;
+  border-color: #9361f8;
+  box-shadow: inset 0 0 0 1px #9361f8;
+}
+:host-context(.dark) .choice[aria-pressed='true'] {
+  color: #ded0ff;
+  background: #7344cd44;
+}
+.demo-tile.covered,
+.ms-cell-hidden {
+  background: linear-gradient(150deg, #997aff, #7044de);
+  box-shadow:
+    inset 0 1px 0 #ffffff66,
+    inset 0 -4px 0 #34138755;
+}
+.demo-tile.covered:enabled:hover {
+  filter: brightness(1.16);
+}
+.demo-tile .material-symbols-outlined {
+  font-size: 1.15em;
+  font-variation-settings: 'FILL' 1;
+}
+.arena {
+  display: grid;
+  width: 100%;
+  max-width: 556px;
+  grid-template-areas: 'info' 'board' 'controls';
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  --cols: 9;
+  --max: 54px;
+  --min: 23px;
+}
+.arena:has(#diff-intermediate[aria-pressed='true']) {
+  --cols: 16;
+  --max: 34px;
+  --min: 24px;
+  max-width: 632px;
+}
+.arena.wide {
+  --cols: 30;
+  --min: 24px;
+  --max: 28px;
+  max-width: 980px;
+}
+.field-info {
+  grid-area: info;
+}
+.field-controls {
+  grid-area: controls;
+}
+.field-frame {
+  grid-area: board;
+  container-type: inline-size;
+  padding: clamp(5px, 1vw, 14px);
+  border-radius: clamp(16px, 2vw, 28px);
+  border: 1px solid #aa91ff55;
+  background: #fffcefaa;
+  box-shadow:
+    0 22px 65px -25px #5424b855,
+    inset 0 1px #ffffff38;
+}
+.metric {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border: 1px solid #aa91ff44;
+  border-radius: 16px;
+  background: #ffffffaf;
+}
+:host-context(.dark) :is(.field-frame, .metric) {
+  background: #181932;
+}
+.metric .material-symbols-outlined,
+.ms-cell .material-symbols-outlined {
+  font-variation-settings: 'FILL' 1;
+}
+.metric .material-symbols-outlined {
+  background: color-mix(in srgb, currentColor 10%, transparent);
+  padding: 8px;
+  border-radius: 12px;
+}
+#mine-grid {
+  --tile: clamp(var(--min), calc((100cqi - 5px) / var(--cols) - 3px), var(--max));
+  font-size: calc(var(--tile) * 0.51);
+}
+.ms-cell {
+  aspect-ratio: 1;
+  border-radius: calc(var(--tile) * 0.19);
+  line-height: 1;
+}
+.ms-cell .material-symbols-outlined {
+  font-size: 1.18em;
+}
+.ms-cell-hidden:empty::after {
+  content: '';
+  width: 13%;
+  height: 13%;
+  border-radius: 100%;
+  background: #ffffff42;
+}
+.ms-cell-hidden:hover {
+  filter: brightness(1.16);
+}
+.ms-cell-hidden:focus-visible {
+  outline: 2px solid #facc15;
+  z-index: 1;
+}
+.ms-cell-revealed {
+  background: #e8e5fa;
+}
+:host-context(.dark) .ms-cell-revealed {
+  background: #101126;
+}
+.ms-cell.marked {
+  background: linear-gradient(145deg, #8862db, #5533ac);
+  box-shadow: inset 0 0 0 1px #ffda7c99;
+}
+.ms-cell.mine {
+  background: #93254c;
+  color: white;
+}
+.ms-cell.hit {
+  background: #ef3553;
+}
+#mode-flag[aria-pressed='true'] {
+  background: #ffcb60;
+  color: #241637;
+}
+@media (max-width: 480px) {
+  .restart-label {
+    display: none;
+  }
+  .metric {
+    padding: 7px;
+    gap: 7px;
+  }
+  .metric .material-symbols-outlined {
+    font-size: 18px;
+    padding: 6px;
+  }
+}
+@media (min-width: 960px) {
+  .arena:not(.wide),
+  .arena:not(.wide):has(#diff-intermediate[aria-pressed='true']) {
+    max-width: 1040px;
+    grid-template-columns: minmax(320px, 0.66fr) minmax(0, 1fr);
+    grid-template-areas: 'info board' 'controls board';
+    column-gap: clamp(40px, 6vw, 96px);
+    row-gap: 24px;
+  }
+  .field-info {
+    align-self: end;
+  }
+  .field-controls {
+    align-self: start;
+  }
+  .field-frame {
+    align-self: center;
+  }
+  .arena:not(.wide) .field-controls > * {
+    flex-basis: 100%;
+  }
+  .arena:not(.wide) .metric {
+    padding: 16px;
+  }
+}
+@media (min-width: 1200px) {
+  .arena.wide {
+    max-width: 1340px;
+    grid-template-columns: 320px minmax(0, 1fr);
+    grid-template-areas: 'info board' 'controls board';
+    gap: 20px 42px;
+  }
+  .wide .field-controls > * {
+    flex-basis: 100%;
+  }
+}
