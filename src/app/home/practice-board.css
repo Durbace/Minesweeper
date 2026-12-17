@@ -1,0 +1,7 @@
+.demo-tile.covered:enabled:hover {
+  filter: brightness(1.16);
+}
+.demo-tile .material-symbols-outlined {
+  font-size: 1.15em;
+  font-variation-settings: 'FILL' 1;
+}

@@ -1,0 +1,28 @@
+<dialog
+  [id]="'dialog-' + kind()"
+  #dialog
+  [attr.aria-labelledby]="kind() + '-title'"
+  class="w-full max-w-md rounded-lg bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant p-gutter-xl shadow-2xl backdrop:bg-dark-scrim/70"
+>
+  <header class="relative mb-5 pt-6 text-center">
+    <div>
+      <h2 [id]="kind() + '-title'" class="font-headline text-xl font-bold tracking-tight">
+        {{ heading() }}
+      </h2>
+      <p
+        class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant mt-gutter-xs"
+      >
+        {{ description() }}
+      </p>
+    </div>
+    <button
+      (click)="dialog.close()"
+      type="button"
+      [attr.aria-label]="'Close ' + heading()"
+      class="absolute -top-3 -right-3 grid size-8 place-items-center rounded-full bg-violet-500/10 text-violet-700 dark:text-violet-200 hover:bg-violet-500/20 transition-colors focus-visible:outline-violet-400"
+    >
+      <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+    </button>
+  </header>
+  <ng-content />
+</dialog>

@@ -1,0 +1,10 @@
+.choice[aria-pressed='true'] {
+  background: #7c3aed22;
+  color: #6630bd;
+  border-color: #9361f8;
+  box-shadow: inset 0 0 0 1px #9361f8;
+}
+:host-context(.dark) .choice[aria-pressed='true'] {
+  color: #ded0ff;
+  background: #7344cd44;
+}

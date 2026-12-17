@@ -1,0 +1,43 @@
+<main class="landing grid w-full max-w-[1120px] flex-1 items-center md:grid-cols-2 py-6 md:py-12">
+  <div class="mx-auto w-full max-w-[488px] md:ml-0">
+    <h1
+      class="text-center font-headline font-bold text-[clamp(2.6rem,5vw,4.25rem)] leading-[1.05] tracking-[-.05em]"
+    >
+      Think fast.<br /><span class="text-violet-600 dark:text-violet-300">Tread lightly.</span>
+    </h1>
+    <p class="mt-4 text-center text-sm sm:text-base text-slate-600 dark:text-slate-300">
+      Follow the numbers. Flag the mines. Clear the field.
+    </p>
+    <div class="mt-8 sm:mt-10 mb-3 flex items-center justify-between px-1">
+      <h2 id="difficulty-label" class="font-headline font-semibold">Difficulty</h2>
+      <span aria-live="polite" class="text-xs sm:text-sm text-slate-600 dark:text-slate-300"
+        >{{ game.config.rows }}×{{ game.config.cols }} · {{ game.config.mines }} mines</span
+      >
+    </div>
+    <div
+      role="group"
+      aria-labelledby="difficulty-label"
+      class="grid grid-cols-[1fr_1.2fr_1fr] rounded-lg border border-violet-300/40 dark:border-white/10 bg-white/70 dark:bg-white/5 p-1"
+    >
+      @for (option of game.levels; track $index) {
+        <button
+          class="choice rounded-md py-3 text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-300 hover:bg-violet-400/10 focus-visible:outline-2 focus-visible:outline-violet-400 motion-safe:transition-colors"
+          [attr.aria-pressed]="game.level === $index"
+          (click)="game.restart($index); audio.play('tap')"
+        >
+          {{ option.name }}
+        </button>
+      }
+    </div>
+    <button
+      id="play"
+      (click)="audio.play('tap'); started.emit()"
+      class="mt-5 flex items-center justify-center gap-2 w-full bg-violet-600 hover:bg-violet-500 text-white rounded-lg py-4 font-headline text-xl font-bold shadow-[0_8px_32px_#7c3aed45] transition active:scale-95"
+    >
+      <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1"
+        >play_arrow</span
+      >Play now
+    </button>
+  </div>
+  <app-practice-board class="contents" />
+</main>

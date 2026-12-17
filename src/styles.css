@@ -293,3 +293,19 @@ html:not(.dark) .ms-num-8 {
       focus-visible:outline-2 focus-visible:outline-violet-400 motion-safe:transition active:scale-95;
   }
 }
+
+@layer base {
+  button {
+    cursor: pointer;
+  }
+  dialog {
+    margin: auto;
+  }
+}
+.demo-tile.covered,
+.ms-cell-hidden {
+  background: linear-gradient(150deg, #997aff, #7044de);
+  box-shadow:
+    inset 0 1px 0 #ffffff66,
+    inset 0 -4px 0 #34138755;
+}

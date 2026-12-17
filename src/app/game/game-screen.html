@@ -1,0 +1,199 @@
+<main class="arena my-auto py-6 sm:py-10" [class.wide]="game.level === 2">
+  <div class="field-info">
+    <div class="flex flex-col items-center gap-1.5 text-center">
+      <h1 class="font-headline text-3xl tracking-tight font-bold lg:text-4xl">
+        Minefield<span class="text-violet-400">.</span>
+      </h1>
+      <span id="board-meta" class="font-mono text-xs text-slate-600 dark:text-slate-300"
+        >{{ game.config.rows }}×{{ game.config.cols }} · {{ game.config.mines }} mines</span
+      >
+    </div>
+    <div
+      role="group"
+      aria-label="Difficulty presets"
+      class="mt-4 flex rounded-lg border border-violet-300/40 bg-white/70 dark:bg-black/20 p-1"
+    >
+      @for (option of game.levels; track $index) {
+        <button
+          [id]="'diff-' + option.name.toLowerCase()"
+          [attr.aria-pressed]="game.level === $index"
+          (click)="restart($index)"
+          class="flex-auto rounded-md py-2.5 text-label-sm transition hover:brightness-125"
+        >
+          {{ option.name }}
+        </button>
+      }
+    </div>
+    <div class="grid grid-cols-2 gap-3 mt-4">
+      <div class="metric">
+        <span class="material-symbols-outlined text-amber-500 dark:text-amber-300">flag</span>
+        <div>
+          <div class="text-label-sm opacity-75">Mines left</div>
+          <strong id="mine-counter" class="font-mono text-xl lg:text-2xl">{{
+            statistics.pad(game.config.mines - game.flags)
+          }}</strong>
+        </div>
+      </div>
+      <div class="metric">
+        <span class="material-symbols-outlined text-violet-600 dark:text-violet-300">timer</span>
+        <div>
+          <div class="text-label-sm opacity-75">Time</div>
+          <strong id="timer-display" class="font-mono text-xl lg:text-2xl">{{
+            game.clockTime
+          }}</strong>
+        </div>
+      </div>
+    </div>
+    <div class="mt-4 flex justify-between text-label-sm">
+      <span>{{
+        game.lost ? 'Mine detonated' : game.finished ? 'Field cleared' : 'Safe tiles cleared'
+      }}</span>
+      <span class="font-mono">{{ game.safeTiles - game.remaining }} / {{ game.safeTiles }}</span>
+    </div>
+    <div class="mt-2 h-1.5 rounded-full bg-violet-200 dark:bg-white/10 overflow-hidden">
+      <div
+        class="h-full rounded-full bg-linear-to-r from-violet-500 to-teal-400 motion-safe:transition-all"
+        [style.width.%]="(100 * (game.safeTiles - game.remaining)) / game.safeTiles"
+      ></div>
+    </div>
+  </div>
+  <div class="field-controls grid gap-3">
+    <div
+      role="group"
+      aria-label="Click action mode"
+      class="flex flex-1 p-1 border border-violet-300/40 rounded-lg bg-white/70 dark:bg-black/20"
+    >
+      @for (mode of ['Sweep', 'Flag']; track mode) {
+        <button
+          [id]="'mode-' + mode.toLowerCase()"
+          [attr.aria-pressed]="game.flagMode === ($index === 1)"
+          (click)="game.flagMode = $index === 1"
+          class="flex flex-1 gap-1.5 px-2 py-2.5 items-center justify-center rounded-md text-label-lg transition hover:brightness-110"
+        >
+          <span class="material-symbols-outlined text-[19px]">{{
+            $index ? 'flag' : 'touch_app'
+          }}</span>{{ mode }}
+        </button>
+      }
+    </div>
+
+    <div class="grid grid-cols-2 gap-3">
+      <button
+        type="button"
+        aria-label="Back to menu"
+        title="Back to menu"
+        (click)="homeRequested.emit()"
+        class="flex gap-2 items-center justify-center rounded-lg border border-slate-400/30 text-slate-600 dark:text-slate-300 py-3 hover:bg-violet-400/10 hover:border-violet-400 transition active:scale-95 text-label-lg"
+      >
+        <span aria-hidden="true" class="material-symbols-outlined text-[21px]">home</span>Menu
+      </button>
+      <button
+        id="btn-restart"
+        aria-label="Restart game"
+        title="Restart game"
+        (click)="restart()"
+        class="flex gap-2 items-center justify-center rounded-lg border border-violet-300/40 bg-violet-500/10 text-violet-700 dark:text-violet-200 px-4 py-3 hover:border-violet-400 transition active:scale-95 text-label-lg"
+      >
+        <span class="material-symbols-outlined text-[21px]">refresh</span><span>Restart</span>
+      </button>
+    </div>
+  </div>
+  <section class="field-frame" aria-label="Minesweeper Game Board">
+    <div class="overflow-x-auto overscroll-x-contain p-1">
+      <div
+        id="mine-grid"
+        role="group"
+        [style.grid-template-columns]="game.columns"
+        aria-label="Minesweeper grid"
+        class="grid gap-[3px] w-max mx-auto"
+      >
+        @for (cell of game.cells; track $index) {
+          <button
+            type="button"
+            class="ms-cell flex items-center justify-center font-mono font-bold rounded-xs focus-visible:ring-2 focus-visible:ring-electric-purple"
+            [class.ms-cell-hidden]="!cell.open"
+            [class.ms-cell-revealed]="cell.open"
+            [class.marked]="cell.flag"
+            [class.mine]="cell.open && cell.mine"
+            [class.hit]="cell === game.hit"
+            [attr.aria-label]="label(cell)"
+            (click)="click(cell, $event)"
+            (contextmenu)="context(cell, $event)"
+            (pointerdown)="press(cell, $event)"
+            (pointerup)="cancel()"
+            (pointercancel)="cancel()"
+            (pointerleave)="cancel()"
+          >
+            @if (cell.open && cell.mine) {
+              <span class="material-symbols-outlined">bomb</span>
+            } @else if (cell.flag) {
+              <span class="material-symbols-outlined text-amber-300">flag</span>
+            } @else if (cell.open && cell.count) {
+              <span [class]="'ms-num-' + cell.count">{{ cell.count }}</span>
+            }
+          </button>
+        }
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="hidden sm:flex items-center gap-6 text-label-sm opacity-75">
+  <span class="flex items-center gap-1"
+    ><span class="material-symbols-outlined text-[17px]">mouse</span>Left-click to sweep</span
+  >
+  <span>Right-click to flag</span>
+  @if (game.chord()) {
+    <span>Click a number to clear neighbors</span>
+  }
+</footer>
+<div
+  id="board-overlay"
+  role="status"
+  [hidden]="!game.overlay"
+  class="fixed inset-0 z-20 flex items-center justify-center p-gutter-lg bg-dark-scrim/65 backdrop-blur-sm rounded-md transition-opacity"
+>
+  <div
+    class="w-full max-w-xs rounded-lg bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-xl shadow-2xl text-center flex flex-col items-center gap-gutter-md"
+  >
+    <div
+      id="overlay-badge"
+      class="w-12 h-12 rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container flex items-center justify-center"
+    >
+      <span id="overlay-icon" class="material-symbols-outlined text-[26px]" aria-hidden="true">{{
+        game.lost ? 'bomb' : 'emoji_events'
+      }}</span>
+    </div>
+    <div class="space-y-gutter-xs">
+      <h2
+        id="overlay-title"
+        class="font-display text-headline-md text-light-on-surface dark:text-dark-on-surface"
+      >
+        {{ game.lost ? 'Mine Detonated' : 'Sector Cleared' }}
+      </h2>
+      <p
+        id="overlay-subtitle"
+        class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant"
+      >
+        {{ game.result }}
+      </p>
+    </div>
+    <div class="w-full flex items-center justify-center gap-gutter-sm pt-gutter-xs">
+      <button
+        id="btn-overlay-inspect"
+        (click)="game.overlay = false"
+        type="button"
+        class="px-gutter-lg py-gutter-sm rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-lg transition-transform active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-purple"
+      >
+        <span>View Board</span>
+      </button>
+      <button
+        id="btn-overlay-play"
+        (click)="restart()"
+        type="button"
+        class="px-gutter-xl py-gutter-sm rounded-full bg-violet-600 text-white font-label text-label-lg shadow-sm transition-transform hover:brightness-110 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-purple"
+      >
+        <span id="overlay-cta-label">Play Again</span>
+      </button>
+    </div>
+  </div>
+</div>

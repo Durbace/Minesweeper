@@ -1,0 +1,77 @@
+<div class="space-y-gutter-md">
+  @for (key of audio.channels; track key) {
+    @let option = audio.settings[key];
+    <div
+      class="rounded-md border border-light-outline-variant dark:border-dark-outline-variant p-3 bg-light-surface-container-low dark:bg-dark-surface-container-low accent-electric-purple"
+    >
+      <label class="flex items-center justify-between cursor-pointer text-label-lg"
+        >{{ option.label }}
+        <input
+          #enabled
+          type="checkbox"
+          role="switch"
+          class="settings-switch"
+          [checked]="option.enabled"
+          (change)="audio.change(key, enabled.checked)"
+        />
+      </label>
+      <div class="mt-2 flex items-center gap-3">
+        <input
+          #volume
+          type="range"
+          min="0"
+          max="100"
+          class="w-full cursor-pointer disabled:opacity-40"
+          [attr.aria-label]="option.label + ' volume'"
+          [disabled]="!option.enabled"
+          [value]="option.volume"
+          (input)="audio.change(key, volume.valueAsNumber)"
+          (change)="key === 'effects' && audio.play('flag')"
+        />
+        <span class="font-mono text-mono-sm w-12 text-right">{{ option.volume }}%</span>
+      </div>
+    </div>
+  }
+  <label
+    class="flex items-center justify-between gap-gutter-md p-gutter-md rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant cursor-pointer"
+  >
+    <div>
+      <div class="font-label text-label-lg">Safe First Click</div>
+      <div
+        class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant"
+      >
+        Guarantees an opening cascade on your first move.
+      </div>
+    </div>
+    <input
+      #safeStart
+      id="opt-safe-start"
+      (change)="game.safe = safeStart.checked"
+      type="checkbox"
+      role="switch"
+      [checked]="game.safe"
+      class="settings-switch"
+    />
+  </label>
+  <label
+    class="flex items-center justify-between gap-gutter-md p-gutter-md rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant cursor-pointer"
+  >
+    <div>
+      <div class="font-label text-label-lg">Quick Chord</div>
+      <div
+        class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant"
+      >
+        Click a revealed number to clear neighbors when flagged.
+      </div>
+    </div>
+    <input
+      #quickChord
+      id="opt-chord"
+      (change)="game.chord.set(quickChord.checked)"
+      type="checkbox"
+      role="switch"
+      [checked]="game.chord()"
+      class="settings-switch"
+    />
+  </label>
+</div>

@@ -1,6 +1,8 @@
+import { Injectable, OnDestroy } from '@angular/core';
 type Channel = 'effects' | 'music';
 const storageKey = 'novasweep.audio.v1';
-export class GameAudio {
+@Injectable()
+export class GameAudio implements OnDestroy {
   readonly channels = ['effects', 'music'] as const;
   readonly settings = {
     effects: { label: 'Sound effects', enabled: true, volume: 60 },
@@ -151,7 +153,7 @@ export class GameAudio {
       }
     }
   }
-  destroy() {
+  ngOnDestroy() {
     void this.ctx?.close();
   }
 }

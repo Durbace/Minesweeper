@@ -1,0 +1,83 @@
+<div class="space-y-gutter-lg">
+  <div class="grid grid-cols-3 gap-gutter-sm">
+    <div
+      class="p-gutter-md rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant text-center"
+    >
+      <div id="stat-played" class="font-mono text-mono-lg tabular-nums">
+        {{ statistics.stats().played }}
+      </div>
+      <div
+        class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant mt-gutter-xs"
+      >
+        Played
+      </div>
+    </div>
+    <div
+      class="p-gutter-md rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant text-center"
+    >
+      <div
+        id="stat-winrate"
+        class="font-mono text-mono-lg tabular-nums text-light-primary dark:text-dark-primary"
+      >
+        {{ statistics.rate + '%' }}
+      </div>
+      <div
+        class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant mt-gutter-xs"
+      >
+        Win Rate
+      </div>
+    </div>
+    <div
+      class="p-gutter-md rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant text-center"
+    >
+      <div id="stat-streak" class="font-mono text-mono-lg tabular-nums">
+        {{ statistics.stats().streak }}
+      </div>
+      <div
+        class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant mt-gutter-xs"
+      >
+        Streak
+      </div>
+    </div>
+  </div>
+  <div class="space-y-gutter-sm">
+    <h3
+      class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase tracking-wider"
+    >
+      Personal Best Times
+    </h3>
+    <div
+      class="divide-y divide-light-outline-variant dark:divide-dark-outline-variant rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant"
+    >
+      <div class="flex items-center justify-between px-gutter-md py-gutter-sm">
+        <span class="font-body text-body-md">Beginner (9×9)</span>
+        <span id="best-beginner" class="font-mono text-mono-sm tabular-nums">{{
+          statistics.best(0)
+        }}</span>
+      </div>
+      <div class="flex items-center justify-between px-gutter-md py-gutter-sm">
+        <span class="font-body text-body-md">Intermediate (16×16)</span>
+        <span id="best-intermediate" class="font-mono text-mono-sm tabular-nums">{{
+          statistics.best(1)
+        }}</span>
+      </div>
+      <div class="flex items-center justify-between px-gutter-md py-gutter-sm">
+        <span class="font-body text-body-md">Expert (16×30)</span>
+        <span id="best-expert" class="font-mono text-mono-sm tabular-nums">{{
+          statistics.best(2)
+        }}</span>
+      </div>
+    </div>
+  </div>
+</div>
+<footer class="mt-6 flex justify-center">
+  <button
+    id="btn-reset-stats"
+    (click)="statistics.resetStats()"
+    type="button"
+    class="flex min-h-12 w-48 items-center justify-center gap-1.5 rounded-md border border-rose-400/35 bg-rose-500/5 text-rose-700 dark:text-rose-300 hover:bg-rose-500/15 text-sm font-semibold transition active:scale-95 focus-visible:outline-rose-400"
+  >
+    <span class="material-symbols-outlined text-[19px]" aria-hidden="true">restart_alt</span>
+    <span>Reset Stats</span>
+  </button>
+</footer>

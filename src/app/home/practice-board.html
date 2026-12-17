@@ -1,0 +1,55 @@
+<section
+  aria-label="Practice board"
+  class="order-first md:order-last mx-auto md:mr-0 w-full max-w-[230px] md:max-w-[88%] mb-6 md:mb-0"
+>
+  <div
+    class="rounded-2xl md:rounded-[2rem] p-2 md:p-5 border border-violet-300/40 bg-white/70 dark:bg-[#181932] shadow-[0_24px_65px_-22px_#5022aa66]"
+  >
+    <div class="grid grid-cols-5 gap-1 md:gap-2">
+      @for (tile of demo; track $index) {
+        @let hidden = hiddenDemo.has($index) && !(demoStatus && tile.mine);
+        <button
+          class="demo-tile aspect-square grid place-items-center rounded-sm md:rounded-md font-mono font-bold text-xl md:text-[clamp(1.5rem,3vw,2.6rem)] bg-violet-100 dark:bg-[#101126] disabled:cursor-default enabled:cursor-pointer motion-safe:transition enabled:hover:-translate-y-0.5 enabled:active:translate-y-0.5"
+          [class.covered]="hidden || tile.flagged"
+          [disabled]="!hidden || !!demoStatus"
+          [attr.aria-label]="
+            tile.flagged
+              ? 'Flag'
+              : hidden
+                ? 'Reveal tile ' + ($index + 1)
+                : tile.mine
+                  ? 'Mine'
+                  : tile.count + ' adjacent mines'
+          "
+          (click)="revealDemo($index)"
+        >
+          @if (tile.flagged) {
+            <span class="material-symbols-outlined text-amber-300">flag</span>
+          } @else if (hidden) {
+            <span class="size-1.5 md:size-2 rounded-full bg-white/35"></span>
+          } @else if (tile.mine) {
+            <span class="material-symbols-outlined text-rose-500">bomb</span>
+          } @else if (tile.count) {
+            <span [class]="'ms-num-' + tile.count">{{ tile.count }}</span>
+          }
+        </button>
+      }
+    </div>
+  </div>
+  <div
+    class="flex items-center justify-center gap-2 mt-2 md:mt-5 text-label-sm text-slate-600 dark:text-slate-300"
+  >
+    <span aria-live="polite">{{ demoStatus || 'Avoid the last mine' }}</span>
+    <button
+      aria-label="New practice board"
+      title="New practice board"
+      class="inline-flex items-center gap-1 px-2 py-1.5 rounded-full hover:bg-violet-400/20"
+      (click)="resetDemo()"
+    >
+      @if (demoStatus) {
+        Next round
+      }
+      <span class="material-symbols-outlined text-[18px]">refresh</span>
+    </button>
+  </div>
+</section>

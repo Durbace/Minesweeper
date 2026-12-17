@@ -1,0 +1,117 @@
+<header
+  class="w-full max-w-[1120px] flex items-center justify-between gap-1 pb-4 sm:pb-5 border-b border-violet-400/15"
+>
+  <button
+    type="button"
+    aria-label="NovaSweep home"
+    (click)="homeRequested.emit()"
+    class="flex items-center gap-2 sm:gap-3 rounded-md hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-violet-400"
+  >
+    <svg class="size-8 sm:size-10" viewBox="0 0 42 42" aria-hidden="true">
+      <defs>
+        <linearGradient id="brand-tile" x2="0" y2="1">
+          <stop stop-color="#b497ff" />
+          <stop offset="1" stop-color="#7540ee" />
+        </linearGradient>
+      </defs>
+      <g fill="url(#brand-tile)">
+        <rect x="1" y="3" width="17" height="17" rx="5" />
+        <rect x="1" y="23" width="17" height="17" rx="5" />
+        <rect x="21" y="23" width="17" height="17" rx="5" />
+      </g>
+      <path
+        d="M31 0 Q32 9 42 10 Q32 11 31 21 Q30 11 20 10 Q30 9 31 0"
+        class="fill-amber-500 dark:fill-amber-300"
+      />
+    </svg>
+    <span class="font-headline text-lg sm:text-2xl font-bold tracking-[-.05em]"
+      >Nova<span class="text-violet-600 dark:text-violet-300">Sweep</span></span
+    >
+  </button>
+  <div class="flex items-center gap-2 sm:gap-5">
+    @if (statistics.stats().best[game.level] != null) {
+      <div class="hidden md:flex items-center gap-2 text-label-sm">
+        <span
+          class="material-symbols-outlined text-amber-500 dark:text-amber-300 text-[19px]"
+          aria-hidden="true"
+          >emoji_events</span
+        >
+        <span>Best</span
+        ><span id="hud-best" class="font-mono text-mono-sm">{{ statistics.best(game.level) }}</span>
+      </div>
+    }
+    <div
+      class="flex items-center rounded-full p-0.5 sm:p-1 bg-white/70 dark:bg-white/5 ring-1 ring-violet-400/20"
+    >
+      <button
+        id="btn-stats"
+        (click)="statsDialog.open()"
+        type="button"
+        aria-label="Game statistics"
+        title="Statistics"
+        class="nav-action"
+      >
+        <span class="material-symbols-outlined text-[19px]" aria-hidden="true">bar_chart</span
+        ><span class="hidden sm:inline">Stats</span>
+      </button>
+      <button
+        id="btn-help"
+        (click)="helpDialog.open()"
+        type="button"
+        aria-label="How to play"
+        title="How to Play"
+        class="nav-action"
+      >
+        <span class="material-symbols-outlined text-[19px]" aria-hidden="true">help</span>
+      </button>
+      <button
+        id="btn-settings"
+        (click)="settingsDialog.open()"
+        type="button"
+        aria-label="Settings"
+        title="Settings"
+        class="nav-action"
+      >
+        <span class="material-symbols-outlined text-[19px]" aria-hidden="true">settings</span
+        ><span class="hidden sm:inline">Settings</span>
+      </button>
+      <span class="mx-1 h-5 w-px bg-slate-400/30"></span
+      ><button
+        id="btn-theme"
+        (click)="toggleTheme()"
+        type="button"
+        aria-label="Toggle light or dark theme"
+        title="Toggle Theme"
+        class="nav-action"
+      >
+        <span id="theme-icon" class="material-symbols-outlined text-[19px]" aria-hidden="true">{{
+          dark ? 'light_mode' : 'dark_mode'
+        }}</span>
+      </button>
+    </div>
+  </div>
+</header>
+<app-game-dialog
+  #statsDialog
+  kind="stats"
+  heading="Statistics &amp; Personal Bests"
+  description="Your local arcade performance across difficulties."
+>
+  <app-stats-panel />
+</app-game-dialog>
+<app-game-dialog
+  #settingsDialog
+  kind="settings"
+  heading="Settings"
+  description="Adjust sound, music and gameplay assists."
+>
+  <app-settings-panel />
+</app-game-dialog>
+<app-game-dialog
+  #helpDialog
+  kind="help"
+  heading="How to Play"
+  description="Clear every safe tile without detonating a mine."
+>
+  <app-help-panel />
+</app-game-dialog>
